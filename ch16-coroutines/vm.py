@@ -192,7 +192,8 @@ class Machine:
             if any(is_ref(v) for v in rest):
                 raise Trap("not a coroutine")
             pairs = [(rest[i], rest[i + 1]) for i in range(0, len(rest), 2)]
-            if any(f < 0 or f > n for _, f in pairs):
+            fps = [0] + [f for _, f in pairs] + [rel]
+            if fps != sorted(fps):
                 raise Trap("not a coroutine")
             if base + n >= STACK_SIZE:
                 raise Trap("stack overflow")

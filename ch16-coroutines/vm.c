@@ -503,7 +503,7 @@ static void restore(int b) {
             trap("not a coroutine");
     for (i = 0; i < nf; i++) {
         int f = heap[s + HEADER + n + 2 * i + 1].n;
-        if (f < 0 || f > n)
+        if (f < (i == 0 ? 0 : heap[s + HEADER + n + 2 * i - 1].n) || f > rel.n)
             trap("not a coroutine");
     }
     if (sp + n >= STACK_SIZE)           /* room for what comes with it */

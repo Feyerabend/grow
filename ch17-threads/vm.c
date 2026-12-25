@@ -163,7 +163,7 @@ static struct link chain[CHAIN];
 static int depth = 0;
 
 static int slice = 0;            /* instructions a turn; 0, no limit */
-static int fuel = 0;             /* left in this turn */
+static long long fuel = 0;       /* left in this turn */
 
 static long switches = 0;
 static long values_saved = 0;
@@ -513,7 +513,7 @@ static void restore(int b) {
             trap("not a coroutine");
     for (i = 0; i < nf; i++) {
         int f = heap[s + HEADER + n + 2 * i + 1].n;
-        if (f < 0 || f > n)
+        if (f < (i == 0 ? 0 : heap[s + HEADER + n + 2 * i - 1].n) || f > rel.n)
             trap("not a coroutine");
     }
     if (sp + n >= STACK_SIZE)           /* room for what comes with it */
@@ -803,7 +803,7 @@ static int execute(void) {
         }
         depth++;
         heap[b + HEADER + CO_STATE] = integer(CO_RUNNING);
-        fuel = slice + 1;               /* this instruction counts too */
+        fuel = slice + 1LL;             /* this instruction counts too */
         if (st.n != CO_STOPPED)         /* it did not ask, so it awaits nothing */
             push(arg);
         break;
@@ -842,7 +842,7 @@ static int execute(void) {
         if (a < 0)
             trap("not a time slice");
         slice = a;
-        fuel = a + 1;
+        fuel = a + 1LL;
         break;
     case TAS:
         a = number(pop());

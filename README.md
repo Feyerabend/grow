@@ -140,4 +140,6 @@ do not always say the book's chapter number:
 | `appG-lark` | appendix G, Lark's CEK machine |
 | `appH-lua` | appendix H, Lua's virtual machine: the worked answers |
 
+Corrections to the printed book are in `ERRATA.md`.
+
 The code is free of every claim: see `UNLICENSE`.
