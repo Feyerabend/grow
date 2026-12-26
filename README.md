@@ -140,6 +140,16 @@ do not always say the book's chapter number:
 | `appG-lark` | appendix G, Lark's CEK machine |
 | `appH-lua` | appendix H, Lua's virtual machine: the worked answers |
 
+### Proved, in another repository
+
+The tests here show that the machine and its compilers do the right
+thing in the cases tried. [*What the Program
+Does*](https://github.com/Feyerabend/proof), a free book with a
+repository of its own, proves such things, in Lean: about the machine
+and its verifier, and about the compilers for enkel/0, basal/0 and lambda/0.
+
+### Corrections and licence
+
 Corrections to the printed book are in `ERRATA.md`.
 
 The code is free of every claim: see `UNLICENSE`.
